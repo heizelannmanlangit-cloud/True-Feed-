@@ -17,12 +17,12 @@ Early start. This is the first checkpoint, not the finished app.
 - [x] Home feed with article cards
 - [x] Bottom navigation (Home, Search, Saved, Report)
 - [x] Open an article from the feed
-- [ ] Headline Check box on the Article screen
-- [ ] Search and filter by label
-- [ ] Save articles and show them on the Saved screen
-- [ ] Report form
-- [ ] Real news data (right now it uses sample articles)
-- [ ] Match score from real checking (right now the scores are typed in)
+- [x] Headline Check box on the Article screen
+- [x] Search and filter by label
+- [x] Save articles and show them on the Saved screen
+- [x] Report form
+- [x] Real news data 
+- [x] Match score from real checking (right now the scores are typed in)
 
 ## Folder structure (MVVM)
 
