@@ -1,18 +1,17 @@
 enum Credibility { verified, caution, unverified }
 
-// "Model" part in MVVM.
 class Article {
   final int id;
-  final String title; //headline
+  final String title;
   final String source;
   final String timeAgo;
   final String topic;
   final Credibility credibility;
-  final int matchPercent; // how closely the headline matches the article
-  final String match; // Gemini answer: "yes", "partial", "no", "error" ('' for old stories)
-  final String articleSays; // what the article actually says
-  final String whyRating; // short reason for the label
-  final String url; // link to the real article ('' for sample stories)
+  final int matchPercent;
+  final String match;
+  final String articleSays;
+  final String whyRating;
+  final String url;
 
   const Article({
     required this.id,
@@ -28,10 +27,8 @@ class Article {
     this.url = '',
   });
 
-  // Short text for the headline check, e.g. "Matches"
   String get matchLabel {
     var answer = match;
-    // Older stories have no answer saved, so use the percent instead
     if (answer.isEmpty) {
       if (matchPercent >= 75) {
         answer = 'yes';
@@ -47,22 +44,19 @@ class Article {
     return "Couldn't check";
   }
 
-  // The label with the percent, e.g. "Matches - 92%"
   String get matchWithPercent {
     if (match == 'error') {
-      return matchLabel; // no percent when the check failed
+      return matchLabel;
     }
     return '$matchLabel - $matchPercent%';
   }
 
-  // Two stories are the same story if they have the same id
   @override
   bool operator ==(Object other) => other is Article && other.id == id;
 
   @override
   int get hashCode => id.hashCode;
 
-  // A copy of this story that a reviewer marked as Unverified
   Article markedByReviewer() {
     return Article(
       id: id,
@@ -80,7 +74,6 @@ class Article {
     );
   }
 
-  // Turns an Article into a Map so it can be saved on the phone
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -97,7 +90,6 @@ class Article {
     };
   }
 
-  // Turns a saved Map back into an Article
   factory Article.fromJson(Map<String, dynamic> json) {
     return Article(
       id: json['id'] as int,
