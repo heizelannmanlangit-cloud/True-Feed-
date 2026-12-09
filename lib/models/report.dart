@@ -1,11 +1,10 @@
-// One report sent by a user about a story
 class Report {
   final int id;
   final int articleId;
   final String articleTitle;
   final List<String> reasons;
   final String comment;
-  final String reportedBy; // email of the user who reported
+  final String reportedBy;
 
   const Report({
     required this.id,

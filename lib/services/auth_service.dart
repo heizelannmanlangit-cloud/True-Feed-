@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-// Talks to Firebase Authentication (login, register, logout)
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
@@ -24,7 +23,6 @@ class AuthService {
   }
 }
 
-// Turns a Firebase error code into a message the user can understand
 String friendlyAuthError(FirebaseAuthException e) {
   switch (e.code) {
     case 'invalid-email':

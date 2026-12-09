@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:truefeed/views/main_navigation.dart';
 
-// Opens the app as a logged in User (the tests skip the Login screen)
 Widget testApp({bool reviewer = false}) {
   return MaterialApp(
     home: MainNavigation(
@@ -18,7 +17,7 @@ Widget testApp({bool reviewer = false}) {
 
 void main() {
   setUp(() {
-    // The tests run without a phone, so give shared_preferences empty data
+    // Mock shared_preferences (no phone in tests)
     SharedPreferences.setMockInitialValues({});
   });
 
@@ -26,11 +25,9 @@ void main() {
       (tester) async {
     await tester.pumpWidget(testApp());
 
-    // Home feed
     expect(find.text('TRUE FEED'), findsOneWidget);
     expect(find.text('Senate passes new tuition subsidy bill'), findsOneWidget);
 
-    // Tap a card, the Article screen opens
     await tester.tap(find.text('Senate passes new tuition subsidy bill'));
     await tester.pumpAndSettle();
     expect(find.text('Article'), findsOneWidget);
@@ -68,14 +65,12 @@ void main() {
   testWidgets('saving a story shows it on the Saved tab', (tester) async {
     await tester.pumpWidget(testApp());
 
-    // Open the first story and save it
     await tester.tap(find.text('Senate passes new tuition subsidy bill'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
     expect(find.text('Saved'), findsOneWidget);
 
-    // Go back and open the Saved tab
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.bookmark_border));

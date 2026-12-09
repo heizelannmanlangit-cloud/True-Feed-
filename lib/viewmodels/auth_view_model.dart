@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 
 import '../services/auth_service.dart';
 
-// ViewModel for the Login / Register screen
 class AuthViewModel extends ChangeNotifier {
   final AuthService _service = AuthService();
 
@@ -50,7 +49,6 @@ class AuthViewModel extends ChangeNotifier {
     await _service.logout();
   }
 
-  // Runs a login/register action and handles loading and errors
   Future<void> _run(Future<void> Function() action) async {
     _isLoading = true;
     _errorMessage = null;

@@ -10,7 +10,6 @@ class ReportViewModel extends ChangeNotifier {
     'Other',
   ];
 
-  // The story being reported
   Article? _article;
 
   final Set<String> _selectedReasons = {};
@@ -21,7 +20,6 @@ class ReportViewModel extends ChangeNotifier {
   String get comment => _comment;
   bool get submitted => _submitted;
 
-  // The button only works when a story and at least one reason are picked
   bool get canSubmit => _article != null && _selectedReasons.isNotEmpty;
 
   bool isSelected(String reason) => _selectedReasons.contains(reason);
