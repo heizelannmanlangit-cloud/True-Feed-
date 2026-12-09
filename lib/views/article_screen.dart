@@ -20,13 +20,11 @@ class ArticleScreen extends StatefulWidget {
 }
 
 class _ArticleScreenState extends State<ArticleScreen> {
-  // The story shown on this screen. Retry can replace it with a new result.
   late Article article = widget.article;
   bool retrying = false;
 
   FeedViewModel get viewModel => widget.viewModel;
 
-  // Runs the headline check again for the same link
   Future<void> retry() async {
     setState(() => retrying = true);
 
@@ -40,7 +38,6 @@ class _ArticleScreenState extends State<ArticleScreen> {
       }
     });
 
-    // The page itself could not be read (for example no internet)
     if (newArticle == null && viewModel.errorMessage != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(viewModel.errorMessage!)),
@@ -122,7 +119,6 @@ class _ArticleScreenState extends State<ArticleScreen> {
          
           const SizedBox(height: 16),
 
-          // An error result is never saved, so hide Save and Report for it
           if (article.match != 'error')
           Row(
             children: [
@@ -189,7 +185,6 @@ class _ArticleScreenState extends State<ArticleScreen> {
                   
                   Text(_verdict()),
 
-                  // Retry button, only when the check failed
                   if (article.match == 'error' && article.url.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     FilledButton.icon(

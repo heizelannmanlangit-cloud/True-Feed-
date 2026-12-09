@@ -23,7 +23,6 @@ class SavedScreen extends StatelessWidget {
           builder: (context, child) {
             final saved = viewModel.savedArticles;
 
-          // Empty state
             if (saved.isEmpty) {
               return Center(
                 child: Padding(
