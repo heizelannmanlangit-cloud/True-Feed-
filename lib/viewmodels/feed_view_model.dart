@@ -22,7 +22,6 @@ class FeedViewModel extends ChangeNotifier {
 
   final ArticleService _service = ArticleService();
 
-  // Stories the user checked with "Check a link" (newest first)
   final List<Article> _checked = [];
 
   String _query = '';
@@ -37,7 +36,6 @@ class FeedViewModel extends ChangeNotifier {
   bool _isChecking = false;
   String? _errorMessage;
 
-  // The Home screen reads this list: checked stories first, then the samples
   List<Article> get articles {
     final all = [..._checked, ...sampleArticles];
     return all.map((a) {
@@ -52,9 +50,7 @@ class FeedViewModel extends ChangeNotifier {
   bool get isChecking => _isChecking;
   String? get errorMessage => _errorMessage;
 
-  // Search and filter 
 
-  // Stories that match the search text AND the label filter
   List<Article> get searchResults {
     final text = _query.trim().toLowerCase();
     return articles.where((article) {
@@ -78,7 +74,6 @@ class FeedViewModel extends ChangeNotifier {
   }
 
 
-  // The Saved tab reads this list
   List<Article> get savedArticles =>
       articles.where((a) => _savedIds.contains(a.id)).toList();
 
@@ -95,7 +90,6 @@ class FeedViewModel extends ChangeNotifier {
   }
 
 
-  // Any logged in user can report a story
   void addReport(Article article, List<String> reasons, String comment) {
     _reports.insert(
       0,
@@ -112,7 +106,6 @@ class FeedViewModel extends ChangeNotifier {
     _saveToPhone();
   }
 
-  // AUTHORIZATION: only a reviewer can dismiss a report
   void dismissReport(Report report) {
     if (!isReviewer) {
       return;
@@ -122,7 +115,6 @@ class FeedViewModel extends ChangeNotifier {
     _saveToPhone();
   }
 
-  // AUTHORIZATION: only a reviewer can change a story's label
   void markUnverified(Report report) {
     if (!isReviewer) {
       return;
@@ -138,8 +130,6 @@ class FeedViewModel extends ChangeNotifier {
     _errorMessage = null;
   }
 
-  // Reads the link, asks Gemini, and adds the new story to the feed.
-  // Returns the new story, or null if something went wrong.
   Future<Article?> checkLink(String url) async {
     _isChecking = true;
     _errorMessage = null;
@@ -147,8 +137,6 @@ class FeedViewModel extends ChangeNotifier {
 
     try {
       final article = await _service.checkUrl(url);
-      // Only keep real answers (yes / partial / no).
-      // An "error" result is shown once but never added to the feed or saved.
       if (article.match != 'error') {
         _checked.insert(0, article);
         await _saveToPhone();
@@ -171,7 +159,6 @@ class FeedViewModel extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
 
-      // Saved stories are kept per user
       final ids = prefs.getStringList('savedIds_$userId') ?? [];
       for (final id in ids) {
         final number = int.tryParse(id);
@@ -185,7 +172,6 @@ class FeedViewModel extends ChangeNotifier {
       for (final item in items) {
         final map = jsonDecode(item) as Map<String, dynamic>;
         final article = Article.fromJson(map);
-        // Skip old "Couldn't check" results that were saved before
         if (article.match == 'error') {
           foundError = true;
         } else {
@@ -209,7 +195,6 @@ class FeedViewModel extends ChangeNotifier {
 
       notifyListeners();
 
-      // Save again without the error results so they are gone for good
       if (foundError) {
         await _saveToPhone();
       }
