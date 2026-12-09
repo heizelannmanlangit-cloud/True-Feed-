@@ -8,16 +8,14 @@ import '../models/article.dart';
 import 'headline_checker.dart';
 import 'label_rules.dart';
 
-// An error with a message we can show to the user
 class CheckException implements Exception {
   final String message;
   CheckException(this.message);
 }
 
-// Checks a link: reads the page, asks Gemini, then builds an Article.
+// Checks a link: reads the page, asks Gemini, builds an Article
 class ArticleService {
   Future<Article> checkUrl(String input) async {
-    // 1. Clean up the link
     var url = input.trim();
     if (url.isEmpty) {
       throw CheckException('Please paste a link first.');
@@ -30,7 +28,6 @@ class ArticleService {
       throw CheckException('That does not look like a link.');
     }
 
-    // 2. Download the page and read the headline and the text
     final response = await http.get(
       uri,
       headers: {
@@ -62,7 +59,6 @@ class ArticleService {
 
     var text = _readParagraphs(page);
     if (text.length < 200) {
-      // Some pages hide the text. Use the short description instead.
       final description = _metaContent(page, 'og:description');
       if (description != null && description.length > text.length) {
         text = description;
@@ -75,20 +71,15 @@ class ArticleService {
       );
     }
 
-    // 3. Ask Gemini if the headline matches the article by meaning
     final result = await checkHeadline(headline, text);
 
-    // Gemini's score (0-100) is the match percent.
-    // An error has score 0, so the story shows as Unverified.
     final match = result.score;
 
-    // What the article says: its first line, kept short
     var articleSays = text.split('\n').first;
     if (articleSays.length > 200) {
       articleSays = '${articleSays.substring(0, 200)}...';
     }
 
-    // 4. Our own rules decide the label
     final credibility = decideLabel(host, match);
     final sourceNote = isTrustedSource(host)
         ? 'Trusted source ($host).'
@@ -104,7 +95,6 @@ class ArticleService {
       matchPercent: match,
       match: result.match,
       articleSays: articleSays,
-      // For an error, show only the specific reason so it is easy to see
       whyRating: result.match == 'error'
           ? 'Could not check: ${result.reason}'
           : '$sourceNote ${result.reason}',
@@ -112,7 +102,6 @@ class ArticleService {
     );
   }
 
-  // Reads a value like og:title from the page
   String? _metaContent(Document page, String property) {
     final tag = page.querySelector('meta[property="$property"]');
     final value = tag?.attributes['content']?.trim();
@@ -122,7 +111,6 @@ class ArticleService {
     return value;
   }
 
-  // Joins the paragraphs of the article into one text
   String _readParagraphs(Document page) {
     var paragraphs = page.querySelectorAll('article p');
     if (paragraphs.isEmpty) {
