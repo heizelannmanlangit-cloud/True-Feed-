@@ -1,3 +1,5 @@
+// What one news story holds.
+
 enum Credibility { verified, caution, unverified }
 
 class Article {

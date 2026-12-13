@@ -1,3 +1,5 @@
+// Log in and register screen.
+
 import 'package:flutter/material.dart';
 
 import '../viewmodels/auth_view_model.dart';

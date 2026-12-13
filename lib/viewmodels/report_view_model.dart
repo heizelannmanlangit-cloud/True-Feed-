@@ -1,3 +1,5 @@
+// Keeps what is filled in on the report form.
+
 import 'package:flutter/foundation.dart';
 
 import '../models/article.dart';

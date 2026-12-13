@@ -1,3 +1,5 @@
+// Asks Gemini if the headline matches the article.
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -8,8 +10,9 @@ class MatchResult {
   final String match;
   final String reason;
   final int score;
+  final String summary; // what the article actually says, in 2-3 sentences
 
-  MatchResult(this.match, this.reason, [this.score = 0]);
+  MatchResult(this.match, this.reason, [this.score = 0, this.summary = '']);
 }
 
 // flutter run --dart-define=GEMINI_KEY=our_key
@@ -27,8 +30,8 @@ Future<MatchResult> checkHeadline(String headline, String article) async {
   }
 
   var shortArticle = article;
-  if (shortArticle.length > 3000) {
-    shortArticle = shortArticle.substring(0, 3000);
+  if (shortArticle.length > 5000) {
+    shortArticle = shortArticle.substring(0, 5000);
   }
 
   final prompt = '''
@@ -47,8 +50,12 @@ judged by meaning, not by exact words. Use these ranges:
 - "partial" = score 40 to 79
 - "no" = score 0 to 39
 
+Also write a short summary of what the article actually reports:
+2 to 3 plain sentences with the main facts (who, what, when, where).
+Only use what is in the article. Do not add outside facts or opinions.
+
 Reply in JSON only:
-{"match": "yes" or "partial" or "no", "score": a number from 0 to 100, "reason": "one sentence"}
+{"match": "yes" or "partial" or "no", "score": a number from 0 to 100, "reason": "one sentence", "summary": "2 to 3 sentences"}
 ''';
 
   try {
@@ -104,6 +111,7 @@ Reply in JSON only:
       return MatchResult('error', 'Gemini replied in an unexpected format.');
     }
     final reason = (answer['reason'] ?? '').toString();
+    final summary = (answer['summary'] ?? '').toString().trim();
 
     var score = double.tryParse(answer['score'].toString())?.round();
     if (score == null) {
@@ -115,7 +123,7 @@ Reply in JSON only:
     if (score < 0) score = 0;
     if (score > 100) score = 100;
 
-    return MatchResult(match, reason, score);
+    return MatchResult(match, reason, score, summary);
   } on http.ClientException catch (e) {
     debugPrint('Network error: $e');
     return MatchResult(
