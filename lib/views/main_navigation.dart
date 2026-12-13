@@ -1,10 +1,12 @@
+// The bottom bar and its screens.
+
 import 'package:flutter/material.dart';
 
 import '../viewmodels/feed_view_model.dart';
 import 'home_screen.dart';
+import 'profile_screen.dart';
 import 'report_screen.dart';
 import 'review_screen.dart';
-import 'saved_screen.dart';
 import 'search_screen.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -52,28 +54,29 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      HomeScreen(
-        viewModel: feedViewModel,
-        userName: widget.userName,
-        roleLabel: widget.isReviewer ? 'Reviewer' : 'User',
-        onLogout: widget.onLogout,
-      ),
+      HomeScreen(viewModel: feedViewModel),
       SearchScreen(viewModel: feedViewModel),
-      SavedScreen(
-        viewModel: feedViewModel,
-        onBrowseFeed: () {
-          setState(() {
-            selectedIndex = 0;
-            });
-          },
-        ),
       ReportScreen(feedViewModel: feedViewModel),
       if (widget.isReviewer) ReviewScreen(viewModel: feedViewModel),
+      ProfileScreen(
+        viewModel: feedViewModel,
+        userName: widget.userName,
+        userEmail: widget.userEmail,
+        isReviewer: widget.isReviewer,
+        onLogout: widget.onLogout,
+      ),
     ];
 
     return Scaffold(
       body: IndexedStack(index: selectedIndex, children: screens),
-      bottomNavigationBar: NavigationBar(
+      // Black line above the bottom nav (wireframe style)
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(
+            top: BorderSide(color: Color(0xFF1A1A1A), width: 1.5),
+          ),
+        ),
+        child: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
           setState(() {
@@ -82,17 +85,26 @@ class _MainNavigationState extends State<MainNavigation> {
         },
         destinations: [
           const NavigationDestination(
-              icon: Icon(Icons.home_outlined), label: 'Home'),
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Home'),
           const NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
           const NavigationDestination(
-              icon: Icon(Icons.bookmark_border), label: 'Saved'),
-          const NavigationDestination(
-              icon: Icon(Icons.flag_outlined), label: 'Report'),
+              icon: Icon(Icons.flag_outlined),
+              selectedIcon: Icon(Icons.flag),
+              label: 'Report'),
           if (widget.isReviewer)
             const NavigationDestination(
-                icon: Icon(Icons.fact_check_outlined), label: 'Reviews'),
+                icon: Icon(Icons.fact_check_outlined),
+                selectedIcon: Icon(Icons.fact_check),
+                label: 'Reviews'),
+          const NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'Profile'),
         ],
         ),
+      ),
       );
   }
 }

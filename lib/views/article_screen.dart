@@ -1,4 +1,7 @@
+// One story and its headline check.
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/article.dart';
 import '../viewmodels/feed_view_model.dart';
@@ -51,7 +54,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
          margin: const EdgeInsets.only(top: 10),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F2E9),
+            color: const Color(0xFFEDECE8),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Column(
@@ -120,7 +123,9 @@ class _ArticleScreenState extends State<ArticleScreen> {
           const SizedBox(height: 16),
 
           if (article.match != 'error')
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
             children: [
               ListenableBuilder(
                 listenable: viewModel,
@@ -151,6 +156,20 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 icon: const Icon(Icons.flag_outlined),
                 label: const Text('Report'),
               ),
+
+              // Sample stories have no link, so only show this for real ones
+              if (article.url.isNotEmpty)
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: article.url));
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Link copied')),
+                    );
+                  },
+                  icon: const Icon(Icons.link),
+                  label: const Text('Copy link'),
+                ),
             ],
           ),
          

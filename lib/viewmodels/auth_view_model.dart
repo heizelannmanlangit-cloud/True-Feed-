@@ -1,3 +1,5 @@
+// Checks the login form and shows errors.
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
@@ -23,7 +25,20 @@ class AuthViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    await _run(() => _service.login(email, password));
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _service.login(email, password);
+    } on FirebaseAuthException catch (e) {
+      _errorMessage = friendlyAuthError(e);
+    } catch (e) {
+      _errorMessage = 'Something went wrong. Try again.';
+    }
+
+    _isLoading = false;
+    notifyListeners();
   }
 
   Future<void> register(String name, String email, String password) async {
@@ -42,20 +57,12 @@ class AuthViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    await _run(() => _service.register(name, email, password));
-  }
-
-  Future<void> logout() async {
-    await _service.logout();
-  }
-
-  Future<void> _run(Future<void> Function() action) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      await action();
+      await _service.register(name, email, password);
     } on FirebaseAuthException catch (e) {
       _errorMessage = friendlyAuthError(e);
     } catch (e) {
@@ -64,5 +71,9 @@ class AuthViewModel extends ChangeNotifier {
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> logout() async {
+    await _service.logout();
   }
 }

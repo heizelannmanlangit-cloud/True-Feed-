@@ -1,3 +1,5 @@
+// Opens a link, reads the page, and builds an Article.
+
 import 'dart:convert';
 
 import 'package:html/dom.dart';
@@ -75,9 +77,14 @@ class ArticleService {
 
     final match = result.score;
 
-    var articleSays = text.split('\n').first;
-    if (articleSays.length > 200) {
-      articleSays = '${articleSays.substring(0, 200)}...';
+    // What the article says: Gemini's short summary of the page.
+    // If there is none (e.g. the check failed), use the opening paragraphs.
+    var articleSays = result.summary;
+    if (articleSays.isEmpty) {
+      articleSays = text.split('\n').take(2).join('\n\n');
+      if (articleSays.length > 400) {
+        articleSays = '${articleSays.substring(0, 400)}...';
+      }
     }
 
     final credibility = decideLabel(host, match);

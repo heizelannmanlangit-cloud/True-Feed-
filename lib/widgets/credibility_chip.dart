@@ -1,7 +1,10 @@
+// The colored label and its colors.
+
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
 
+// Small label like "• Verified" (prototype style: dot + text)
 class CredibilityChip extends StatelessWidget {
   final Credibility credibility;
 
@@ -15,13 +18,27 @@ class CredibilityChip extends StatelessWidget {
         color: backgroundColor(credibility),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Text(
-        labelText(credibility),
-        style: TextStyle(
-          color: textColor(credibility),
-          fontWeight: FontWeight.bold,
-          fontSize: 12,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              color: textColor(credibility),
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            labelText(credibility),
+            style: TextStyle(
+              color: textColor(credibility),
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -57,5 +74,17 @@ Color backgroundColor(Credibility c) {
       return const Color(0xFFFBF1DA);
     case Credibility.unverified:
       return const Color(0xFFF8E3E0);
+  }
+}
+
+// Color of the match score bar
+Color barColor(Credibility c) {
+  switch (c) {
+    case Credibility.verified:
+      return const Color(0xFF2E8B57);
+    case Credibility.caution:
+      return const Color(0xFFE0A100);
+    case Credibility.unverified:
+      return const Color(0xFFD64535);
   }
 }

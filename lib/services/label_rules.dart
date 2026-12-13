@@ -1,3 +1,5 @@
+// Decides Verified, Caution, or Unverified.
+
 import '../models/article.dart';
 
 const List<String> trustedSources = [

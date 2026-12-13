@@ -1,3 +1,5 @@
+// Keeps the stories, saved items, and reports.
+
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -36,11 +38,21 @@ class FeedViewModel extends ChangeNotifier {
   bool _isChecking = false;
   String? _errorMessage;
 
+  // Checked links first, then the sample stories
   List<Article> get articles {
-    final all = [..._checked, ...sampleArticles];
-    return all.map((a) {
-      return _unverifiedIds.contains(a.id) ? a.markedByReviewer() : a;
-    }).toList();
+    final List<Article> all = [];
+    all.addAll(_checked);
+    all.addAll(sampleArticles);
+
+    final List<Article> result = [];
+    for (final article in all) {
+      if (_unverifiedIds.contains(article.id)) {
+        result.add(article.markedByReviewer());
+      } else {
+        result.add(article);
+      }
+    }
+    return result;
   }
 
   List<Report> get reports => _reports;
@@ -51,15 +63,22 @@ class FeedViewModel extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
 
+  List<Article> get feedArticles {
+    if (_filter == null) {
+      return articles;
+    }
+    return articles.where((a) => a.credibility == _filter).toList();
+  }
+
   List<Article> get searchResults {
     final text = _query.trim().toLowerCase();
+    if (text.isEmpty) {
+      return [];
+    }
     return articles.where((article) {
-      final matchesText = text.isEmpty ||
-          article.title.toLowerCase().contains(text) ||
+      return article.title.toLowerCase().contains(text) ||
           article.source.toLowerCase().contains(text) ||
           article.topic.toLowerCase().contains(text);
-      final matchesFilter = _filter == null || article.credibility == _filter;
-      return matchesText && matchesFilter;
     }).toList();
   }
 

@@ -1,10 +1,12 @@
+// The sample stories shown in the feed.
+
 import '../models/article.dart';
 
 const List<Article> sampleArticles = [
   Article(
     id: 1,
     title: 'Senate passes new tuition subsidy bill',
-    source: 'Metro Daily News',
+    source: 'Metro Daily News (sample)',
     timeAgo: '2h ago',
     topic: 'Education',
     credibility: Credibility.verified,
@@ -15,7 +17,7 @@ const List<Article> sampleArticles = [
   Article(
     id: 2,
     title: 'Shock claim: Mayor supports pax silica',
-    source: 'cebuupdates.blog',
+    source: 'cebuupdates.blog (sample)',
     timeAgo: '3h ago',
     topic: 'Politics',
     credibility: Credibility.caution,
@@ -25,8 +27,8 @@ const List<Article> sampleArticles = [
   ),
   Article(
     id: 3,
-    title: 'University to ban all group chats, student says',
-    source: 'campuschismis.page',
+    title: 'Cebu university to ban all group chats, student says',
+    source: 'campuschismis.page (sample)',
     timeAgo: '5h ago',
     topic: 'Local',
     credibility: Credibility.unverified,
@@ -36,13 +38,13 @@ const List<Article> sampleArticles = [
   ),
   Article(
     id: 4,
-    title: 'City council approves bike lanes',
-    source: 'Visayas Herald',
+    title: 'Cebu City council approves bike lanes',
+    source: 'Visayas Herald (sample)',
     timeAgo: '1d ago',
     topic: 'Local',
     credibility: Credibility.verified,
     matchPercent: 88,
-    articleSays: 'City council approves bike lanes on three main roads',
+    articleSays: 'Cebu City council approves bike lanes on three main roads',
     whyRating: 'Trusted source. Headline matches the article.',
   ),
 ];

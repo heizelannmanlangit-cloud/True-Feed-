@@ -1,3 +1,5 @@
+// Firebase log in, register, and log out.
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
