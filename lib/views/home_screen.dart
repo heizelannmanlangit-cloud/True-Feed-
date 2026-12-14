@@ -1,5 +1,3 @@
-// Home: feed summary and list of stories.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
@@ -14,7 +12,7 @@ class HomeScreen extends StatelessWidget {
 
   const HomeScreen({super.key, required this.viewModel});
 
-  // One number in the summary card. Tap it to filter, tap again to show all.
+  // tap to filter, tap again for all
   Widget countBox(Credibility value) {
     final count =
         viewModel.articles.where((a) => a.credibility == value).length;

@@ -1,5 +1,3 @@
-// Checks the login form and shows errors.
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 

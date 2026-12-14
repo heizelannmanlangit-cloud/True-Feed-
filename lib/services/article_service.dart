@@ -1,5 +1,3 @@
-// Opens a link, reads the page, and builds an Article.
-
 import 'dart:convert';
 
 import 'package:html/dom.dart';
@@ -15,7 +13,6 @@ class CheckException implements Exception {
   CheckException(this.message);
 }
 
-// Checks a link: reads the page, asks Gemini, builds an Article
 class ArticleService {
   Future<Article> checkUrl(String input) async {
     var url = input.trim();
@@ -50,6 +47,8 @@ class ArticleService {
       utf8.decode(response.bodyBytes, allowMalformed: true),
     );
 
+    // get share title first
+    // if no title just get page
     var headline = _metaContent(page, 'og:title');
     headline ??= page.querySelector('title')?.text.trim();
     if (headline == null || headline.isEmpty) {
@@ -77,8 +76,8 @@ class ArticleService {
 
     final match = result.score;
 
-    // What the article says: Gemini's short summary of the page.
-    // If there is none (e.g. the check failed), use the opening paragraphs.
+    // article says = gemini summary
+    // if no summary, use first paragraphs
     var articleSays = result.summary;
     if (articleSays.isEmpty) {
       articleSays = text.split('\n').take(2).join('\n\n');
@@ -118,6 +117,8 @@ class ArticleService {
     return value;
   }
 
+  // get article text, try <article> first to skip ads
+  // skip short lines
   String _readParagraphs(Document page) {
     var paragraphs = page.querySelectorAll('article p');
     if (paragraphs.isEmpty) {

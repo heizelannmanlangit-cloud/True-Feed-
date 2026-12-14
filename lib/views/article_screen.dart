@@ -1,5 +1,3 @@
-// One story and its headline check.
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -157,7 +155,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                 label: const Text('Report'),
               ),
 
-              // Sample stories have no link, so only show this for real ones
+              // if has link, show this
               if (article.url.isNotEmpty)
                 OutlinedButton.icon(
                   onPressed: () async {

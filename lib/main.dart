@@ -1,5 +1,3 @@
-// Starts the app, connects Firebase, and sets the colors and styles.
-
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
@@ -19,12 +17,11 @@ Future<void> main() async {
   runApp(TrueFeedApp(firebaseReady: firebaseReady));
 }
 
-// App colors (from the UI wireframe: black outlines on white, light gray bars)
-const Color ink = Color(0xFF1A1A1A); // near-black text, buttons and outlines
-const Color beige = Color(0xFFEDECE8); // light gray top bar
-const Color line = Color(0xFFD6D5D0); // soft gray dividers and empty bars
-const Color muted = Color(0xFF8C8C8C); // gray secondary text
-const BorderSide outline = BorderSide(color: ink, width: 1.5); // bold outline
+const Color ink = Color(0xFF1A1A1A);
+const Color beige = Color(0xFFEDECE8);
+const Color line = Color(0xFFD6D5D0);
+const Color muted = Color(0xFF8C8C8C);
+const BorderSide outline = BorderSide(color: ink, width: 1.5);
 
 class TrueFeedApp extends StatelessWidget {
   final bool firebaseReady;
@@ -38,7 +35,6 @@ class TrueFeedApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        // Prototype colors: near-black buttons on a warm beige/white base
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF2E8B57),
           primary: ink,
@@ -49,7 +45,6 @@ class TrueFeedApp extends StatelessWidget {
         ),
         scaffoldBackgroundColor: const Color(0xFFFFFFFF),
 
-        // Black, rounded main buttons (e.g. "Browse feed", "Submit report")
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             backgroundColor: ink,
@@ -62,7 +57,6 @@ class TrueFeedApp extends StatelessWidget {
           ),
         ),
 
-        // Light outlined buttons (e.g. "Save", "Report")
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             foregroundColor: ink,
@@ -82,7 +76,6 @@ class TrueFeedApp extends StatelessWidget {
           foregroundColor: Colors.white,
         ),
 
-        // Filter chips: black when selected, white with a border when not
         chipTheme: ChipThemeData(
           showCheckmark: false,
           color: WidgetStateProperty.resolveWith(
@@ -111,7 +104,6 @@ class TrueFeedApp extends StatelessWidget {
 
         progressIndicatorTheme: const ProgressIndicatorThemeData(color: ink),
 
-        // Light gray top bar with a black line underneath
         appBarTheme: const AppBarTheme(
           backgroundColor: Color(0xFFEDECE8),
           foregroundColor: Color(0xFF1A1A1A),
@@ -147,7 +139,6 @@ class TrueFeedApp extends StatelessWidget {
             ),
           ),
 
-        // Plain bottom nav (no pill): active tab is black + bold, others gray
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: const Color(0xFFFFFFFF),
           surfaceTintColor: Colors.transparent,

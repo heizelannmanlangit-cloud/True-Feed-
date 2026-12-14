@@ -1,5 +1,4 @@
-// Which emails are reviewers.
-
+// these emails are reviewers
 const List<String> reviewerEmails = [
   'reviewer@truefeed.com',
 ];

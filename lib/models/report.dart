@@ -1,5 +1,3 @@
-// What one report holds.
-
 class Report {
   final int id;
   final int articleId;

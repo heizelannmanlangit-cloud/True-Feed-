@@ -1,5 +1,3 @@
-// Shows the login screen or the app.
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -33,6 +31,7 @@ class _AuthGateState extends State<AuthGate> {
       return const _SetupNeededScreen();
     }
 
+    // screen changes when you log in or out
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.userChanges(),
       builder: (context, snapshot) {
@@ -47,13 +46,13 @@ class _AuthGateState extends State<AuthGate> {
           return LoginScreen(viewModel: authViewModel);
         }
 
-        // Use the display name, or the email if there is no name
         String name = user.email ?? 'User';
         if (user.displayName != null && user.displayName!.isNotEmpty) {
           name = user.displayName!;
         }
 
         return MainNavigation(
+          // new user, new screens
           key: ValueKey(user.uid),
           userId: user.uid,
           userEmail: user.email ?? '',

@@ -1,5 +1,3 @@
-// Search stories or check a pasted link.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';

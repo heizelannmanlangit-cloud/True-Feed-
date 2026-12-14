@@ -1,5 +1,3 @@
-// The bottom bar and its screens.
-
 import 'package:flutter/material.dart';
 
 import '../viewmodels/feed_view_model.dart';
@@ -68,8 +66,8 @@ class _MainNavigationState extends State<MainNavigation> {
     ];
 
     return Scaffold(
+      // so tabs don't reset when switching
       body: IndexedStack(index: selectedIndex, children: screens),
-      // Black line above the bottom nav (wireframe style)
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(
