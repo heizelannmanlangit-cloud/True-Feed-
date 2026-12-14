@@ -1,10 +1,7 @@
-// The colored label and its colors.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
 
-// Small label like "• Verified" (prototype style: dot + text)
 class CredibilityChip extends StatelessWidget {
   final Credibility credibility;
 
@@ -77,7 +74,6 @@ Color backgroundColor(Credibility c) {
   }
 }
 
-// Color of the match score bar
 Color barColor(Credibility c) {
   switch (c) {
     case Credibility.verified:

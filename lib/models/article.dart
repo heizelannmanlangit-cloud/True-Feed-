@@ -1,5 +1,3 @@
-// What one news story holds.
-
 enum Credibility { verified, caution, unverified }
 
 class Article {
@@ -31,6 +29,7 @@ class Article {
 
   String get matchLabel {
     var answer = match;
+    // if no answer, use percent
     if (answer.isEmpty) {
       if (matchPercent >= 75) {
         answer = 'yes';
@@ -54,11 +53,13 @@ class Article {
   }
 
   @override
+  // same id, same article
   bool operator ==(Object other) => other is Article && other.id == id;
 
   @override
   int get hashCode => id.hashCode;
 
+  // make unverified copy, keep original
   Article markedByReviewer() {
     return Article(
       id: id,

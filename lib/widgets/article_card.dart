@@ -1,5 +1,3 @@
-// The card for one story in a list.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
@@ -57,7 +55,6 @@ class ArticleCard extends StatelessWidget {
   }
 }
 
-// Short bar + "92% match" (prototype style)
 class MatchScore extends StatelessWidget {
   final Article article;
 
@@ -67,7 +64,7 @@ class MatchScore extends StatelessWidget {
   Widget build(BuildContext context) {
     const labelStyle = TextStyle(fontSize: 12, color: Color(0xFF666666));
 
-    // The check failed, so there is no score to show
+    // if check failed, no score
     if (article.match == 'error') {
       return const Text("Couldn't check", style: labelStyle);
     }

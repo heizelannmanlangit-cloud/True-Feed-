@@ -1,5 +1,3 @@
-// Keeps the stories, saved items, and reports.
-
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -38,7 +36,8 @@ class FeedViewModel extends ChangeNotifier {
   bool _isChecking = false;
   String? _errorMessage;
 
-  // Checked links first, then the sample stories
+  // checked links and samples
+  // if reviewer flagged, show unverified
   List<Article> get articles {
     final List<Article> all = [];
     all.addAll(_checked);
@@ -156,6 +155,7 @@ class FeedViewModel extends ChangeNotifier {
 
     try {
       final article = await _service.checkUrl(url);
+      // if check failed, don't save
       if (article.match != 'error') {
         _checked.insert(0, article);
         await _saveToPhone();
@@ -178,6 +178,7 @@ class FeedViewModel extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
 
+      // saved list per user
       final ids = prefs.getStringList('savedIds_$userId') ?? [];
       for (final id in ids) {
         final number = int.tryParse(id);
@@ -212,6 +213,8 @@ class FeedViewModel extends ChangeNotifier {
         _reports.add(Report.fromJson(map));
       }
 
+      _checked.clear(); // just for now, clears checked links
+      await _saveToPhone(); // just for now, clears checked links
       notifyListeners();
 
       if (foundError) {

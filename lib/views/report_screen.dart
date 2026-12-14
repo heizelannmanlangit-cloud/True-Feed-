@@ -1,5 +1,3 @@
-// Form for reporting a story.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';

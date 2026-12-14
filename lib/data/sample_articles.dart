@@ -1,5 +1,3 @@
-// The sample stories shown in the feed.
-
 import '../models/article.dart';
 
 const List<Article> sampleArticles = [

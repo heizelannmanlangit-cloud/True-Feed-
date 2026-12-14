@@ -1,5 +1,3 @@
-// Reviewers handle reports here.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
@@ -12,7 +10,6 @@ class ReviewScreen extends StatelessWidget {
 
   const ReviewScreen({super.key, required this.viewModel});
 
-  // Find the story a report is about, so the reviewer can open it
   Article? _articleFor(Report report) {
     for (final article in viewModel.articles) {
       if (article.id == report.articleId) {

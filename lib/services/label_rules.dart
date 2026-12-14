@@ -1,5 +1,3 @@
-// Decides Verified, Caution, or Unverified.
-
 import '../models/article.dart';
 
 const List<String> trustedSources = [
@@ -34,13 +32,17 @@ bool isTrustedSource(String host) {
   return false;
 }
 
+// how to pick label
+// below 40 = unverified
+// trusted and 80+ = verified
+// trusted or 70+ = caution, else unverified
 Credibility decideLabel(String host, int matchPercent) {
   final trusted = isTrustedSource(host);
 
   if (matchPercent < 40) {
     return Credibility.unverified;
   }
-  if (trusted && matchPercent >= 70) {
+  if (trusted && matchPercent >= 80) {
     return Credibility.verified;
   }
   if (trusted || matchPercent >= 70) {

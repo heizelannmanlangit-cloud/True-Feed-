@@ -1,5 +1,3 @@
-// Saved stories.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
@@ -17,7 +15,6 @@ class SavedScreen extends StatelessWidget {
     required this.onBrowseFeed,
   });
 
-  // Swipe a card away: unsave it, with an Undo option
   void _remove(BuildContext context, Article article) {
     viewModel.toggleSaved(article);
 
@@ -150,7 +147,6 @@ class SavedScreen extends StatelessWidget {
   }
 }
 
-// Small green pill: "• Saved on this phone"
 class _SavedPill extends StatelessWidget {
   const _SavedPill();
 
@@ -181,7 +177,6 @@ class _SavedPill extends StatelessWidget {
   }
 }
 
-// Red area shown behind a card while swiping it left
 class _RemoveBackground extends StatelessWidget {
   const _RemoveBackground();
 

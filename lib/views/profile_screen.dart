@@ -1,5 +1,3 @@
-// User info, counts, my reports, and log out.
-
 import 'package:flutter/material.dart';
 
 import '../models/article.dart';
@@ -23,7 +21,7 @@ class ProfileScreen extends StatelessWidget {
     required this.onLogout,
   });
 
-  // "Aldan Mahinay" -> "AM", "nate" -> "N"
+  // "Aldan Mahinay" = "AM", "nate" = "N"
   String get initials {
     String letters = '';
     for (final word in userName.trim().split(' ')) {
@@ -37,7 +35,6 @@ class ProfileScreen extends StatelessWidget {
     return letters;
   }
 
-  // Find the story a report is about, so it can be opened
   Article? _articleFor(Report report) {
     for (final article in viewModel.articles) {
       if (article.id == report.articleId) {
@@ -60,7 +57,7 @@ class ProfileScreen extends StatelessWidget {
         listenable: viewModel,
         builder: (context, child) {
           final savedCount = viewModel.savedArticles.length;
-          // Stories from "Check a link" have a real URL; samples don't
+          // only checked links have url
           final checkedCount =
               viewModel.articles.where((a) => a.url.isNotEmpty).length;
           final myReports = viewModel.reports
@@ -76,7 +73,6 @@ class ProfileScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // Avatar, name, email, role
               Center(
                 child: Column(
                   children: [
@@ -113,7 +109,6 @@ class ProfileScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              // Stats row
               Row(
                 children: [
                   _StatBox(number: savedCount, label: 'Saved'),
@@ -180,7 +175,6 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// "User" or "Reviewer" badge under the email
 class _RoleBadge extends StatelessWidget {
   final bool isReviewer;
 
@@ -206,7 +200,6 @@ class _RoleBadge extends StatelessWidget {
   }
 }
 
-// One box in the stats row, e.g. "3 / Saved"
 class _StatBox extends StatelessWidget {
   final int number;
   final String label;
@@ -240,7 +233,6 @@ class _StatBox extends StatelessWidget {
   }
 }
 
-// A report the user sent that is still waiting for a reviewer
 class _ReportTile extends StatelessWidget {
   final Report report;
   final VoidCallback onTap;
